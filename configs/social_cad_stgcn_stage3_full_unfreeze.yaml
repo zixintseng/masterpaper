@@ -1,0 +1,12 @@
+base_config: social_cad_stgcn.yaml
+
+project:
+  name: social_cad_stgcn_stage3_full_unfreeze
+  output_dir: outputs/social_cad_stgcn_stage3_full_unfreeze
+
+train:
+  stage: stage3_full_unfreeze
+  epochs: 5
+  lr: 0.00005
+  freeze_appearance: false
+  freeze_pose: false

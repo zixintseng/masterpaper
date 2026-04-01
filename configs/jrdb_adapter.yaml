@@ -1,0 +1,10 @@
+project:
+  name: jrdb_adapter
+  output_dir: outputs/jrdb_adapter
+  seed: 42
+
+data:
+  dataset: jrdb
+  data_root: 資料集/JRDB
+  adapter_out: data/jrdb_adapter
+  max_files: 8

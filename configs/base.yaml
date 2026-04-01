@@ -1,0 +1,72 @@
+project:
+  seed: 42
+
+runtime:
+  device: auto
+  num_workers: 0
+  amp: false
+
+data:
+  dataset: social_cad
+  data_root: null
+  cache_dir: data/social_cad_cache
+  split_file: configs/social_cad_eccv2020.json
+  image_size: [256, 128]
+  window_len: 50
+  window_stride: 25
+  clip_len: 4
+  batch_size: 32
+  iou_track_threshold: 0.5
+
+model:
+  num_actions: 5
+  num_pair_count_classes: 3
+  num_pair_types: 6
+  num_group_classes: 6
+  feature_dim: 512
+  dropout: 0.3
+  tau_g: 0.5
+  lambda_alpha: 0.5
+  lambda_p: 0.5
+  contrastive_temperature: 0.07
+  graph:
+    gat_layers: 2
+    gat_heads: 4
+    hypergraph_layers: 1
+  temporal:
+    d_state: 128
+    use_external_mamba: true
+  appearance_backbone:
+    name: cavit
+  pose_backbone:
+    name: stgcn
+    weights: weights/stgcn/ntu_xsub.pt
+
+train:
+  stage: stage2_joint_finetune
+  epochs: 10
+  optimizer: adamw
+  lr: 0.0001
+  min_lr: 0.000001
+  weight_decay: 0.01
+  freeze_appearance: false
+  freeze_pose: false
+  losses:
+    afl_gamma_pos: 1.0
+    afl_gamma_neg: 4.0
+    pair_count: 1.0
+    pair_type: 0.0
+    act: 1.0
+    group: 1.0
+    scl: 0.1
+    temp: 0.05
+    hier: 0.1
+
+eval:
+  split: val
+  save_predictions: true
+
+inference:
+  max_people: 32
+  yolo_weights: yolov8l.pt
+  pose_backend: auto

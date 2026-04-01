@@ -1,0 +1,9 @@
+base_config: social_cad_stgcn.yaml
+
+project:
+  name: social_cad_stgcn_stage2_joint
+  output_dir: outputs/social_cad_stgcn_stage2_joint
+
+train:
+  stage: stage2_joint_finetune
+  epochs: 10

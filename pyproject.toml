@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sociograph-mamba"
+version = "0.1.0"
+description = "SocioGraph-Mamba training, evaluation, and preprocessing toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pillow",
+  "pyyaml",
+  "scikit-learn",
+  "scipy",
+  "torch",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+windows-gpu = [
+  "boxmot",
+  "einops",
+  "h5py",
+  "ipdb",
+  "mmengine",
+  "ml-collections",
+  "opencv-python",
+  "timm",
+  "ultralytics",
+  "xarray",
+  "yacs",
+]
+strict = [
+  "mamba-ssm",
+  "mmpose",
+  "mmpretrain",
+]
+dev = []
+
+[project.scripts]
+sociograph-train = "sociograph_mamba.train:main"
+sociograph-eval = "sociograph_mamba.eval:main"
+sociograph-validate-env = "sociograph_mamba.validate_env:main"
+sociograph-preprocess-social-cad = "sociograph_mamba.preprocess.social_cad:main"
+sociograph-infer-video = "sociograph_mamba.infer.video:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

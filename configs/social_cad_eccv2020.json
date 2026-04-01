@@ -1,0 +1,52 @@
+{
+  "train": [
+    "seq01",
+    "seq02",
+    "seq03",
+    "seq04",
+    "seq05",
+    "seq06",
+    "seq07",
+    "seq08",
+    "seq09",
+    "seq10",
+    "seq11",
+    "seq12",
+    "seq15",
+    "seq16",
+    "seq19",
+    "seq20",
+    "seq21",
+    "seq25",
+    "seq26",
+    "seq28",
+    "seq29",
+    "seq34"
+  ],
+  "val": [
+    "seq17",
+    "seq22",
+    "seq23",
+    "seq27",
+    "seq35"
+  ],
+  "test": [
+    "seq13",
+    "seq14",
+    "seq18",
+    "seq24",
+    "seq30",
+    "seq31",
+    "seq32",
+    "seq33",
+    "seq36",
+    "seq37",
+    "seq38",
+    "seq39",
+    "seq40",
+    "seq41",
+    "seq42",
+    "seq43",
+    "seq44"
+  ]
+}

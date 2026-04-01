@@ -1,0 +1,38 @@
+base_config: base.yaml
+
+project:
+  name: social_cad_stgcn_win3080_strict
+  output_dir: outputs/social_cad_stgcn_win3080_strict
+
+runtime:
+  validation:
+    require_cuda: true
+    require_cavit_backend: true
+    require_pose_pretrained: true
+    require_external_mamba: true
+    require_manifest: true
+    required_pose_backend: vitpose
+    disallow_pose_fallback: true
+
+data:
+  data_root: null
+  cache_dir: data/social_cad_cache_win3080_strict
+  split_file: data/social_cad_cache_win3080_strict/social_cad_eccv2020.json
+  batch_size: 1
+  clip_len: 1
+
+model:
+  appearance_backbone:
+    name: cavit
+  pose_backbone:
+    name: stgcn
+    weights: weights/stgcn/ntu_xsub.pt
+  temporal:
+    d_state: 128
+    use_external_mamba: true
+
+train:
+  epochs: 10
+
+inference:
+  max_people: 8

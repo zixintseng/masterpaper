@@ -1,0 +1,34 @@
+base_config: base.yaml
+
+project:
+  name: social_cad_stgcn_win3080_smoke
+  output_dir: outputs/social_cad_stgcn_win3080_smoke
+
+runtime:
+  validation:
+    require_cuda: true
+    require_cavit_backend: true
+    require_manifest: true
+
+data:
+  data_root: null
+  cache_dir: data/social_cad_cache_win3080_smoke
+  split_file: data/social_cad_cache_win3080_smoke/social_cad_eccv2020.json
+  batch_size: 1
+  clip_len: 1
+
+model:
+  appearance_backbone:
+    name: cavit
+  pose_backbone:
+    name: stgcn
+    weights: weights/stgcn/ntu_xsub.pt
+  temporal:
+    d_state: 128
+    use_external_mamba: false
+
+train:
+  epochs: 1
+
+inference:
+  max_people: 8

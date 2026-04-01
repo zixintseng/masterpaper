@@ -1,0 +1,10 @@
+base_config: base.yaml
+
+project:
+  name: social_cad_efficientgcn
+  output_dir: outputs/social_cad_efficientgcn
+
+model:
+  pose_backbone:
+    name: efficientgcn
+    weights: null

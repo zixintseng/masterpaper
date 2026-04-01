@@ -1,0 +1,17 @@
+base_config: social_cad_stgcn.yaml
+
+project:
+  name: social_cad_stgcn_stage1_pose
+  output_dir: outputs/social_cad_stgcn_stage1_pose
+
+train:
+  stage: stage1_pretrain_pose
+  epochs: 1
+  freeze_appearance: true
+  losses:
+    pair_count: 0.0
+    pair_type: 0.0
+    group: 0.0
+    scl: 0.0
+    temp: 0.0
+    hier: 0.0
